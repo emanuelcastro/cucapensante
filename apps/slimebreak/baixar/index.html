@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baixe o Slimebreak</title>
+  <meta name="description" content="Ajude a Slimy a fugir do laboratório e libertar os amigos. Corrida de um toque só, grátis para iPhone e Android.">
+  <meta name="theme-color" content="#0B1426">
+  <meta property="og:title" content="Slimebreak · Fuja do laboratório">
+  <meta property="og:description" content="Corrida de um toque só com seis monstrinhos e seus poderes. Grátis para iPhone e Android.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cucapensante.com.br/apps/slimebreak/baixar/">
+  <meta property="og:image" content="https://cucapensante.com.br/assets/slimebreak-icon.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://cucapensante.com.br/apps/slimebreak/baixar/">
+  <link rel="icon" type="image/png" href="../../../assets/slimebreak-icon.png">
+  <link rel="apple-touch-icon" href="../../../assets/slimebreak-icon.png">
+  <script>
+  // Lojas do Slimebreak. Quando o app estiver na App Store, preencha o
+  // número (App Store Connect → Informações do app → Apple ID).
+  var APP_STORE_ID = "";
+  var PLAY = "https://play.google.com/store/apps/details?id=br.com.vedigitalhub.slimebreak";
+  var APPLE = APP_STORE_ID
+    ? "https://apps.apple.com/app/id" + APP_STORE_ID
+    : "https://apps.apple.com/search?term=Slimebreak";
+  // Celular: direto para a loja certa, antes de desenhar a página.
+  (function () {
+    var ua = navigator.userAgent;
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var store = /Android/.test(ua) ? PLAY : ios ? APPLE : null;
+    if (store) { document.documentElement.dataset.redirect = "1"; location.replace(store); }
+  })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/app.css">
+  <style>
+    :root { --c: #8BE04E; }
+    main.download { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 40px 16px; text-align: center; }
+    main.download .icon { width: 104px; height: 104px; border-radius: 24px; box-shadow: 0 14px 34px rgba(139, 224, 78, .28); }
+    main.download h1 { font-family: var(--display); font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.1; margin: 0; }
+    main.download p { color: var(--muted); max-width: 440px; margin: 0; }
+    main.download .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    main.download .badges img { height: 54px; display: block; }
+    main.download .opening { display: none; color: var(--c); font-weight: 600; }
+    [data-redirect] main.download .opening { display: block; }
+    main.download a.site { color: var(--c); }
+  </style>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <main class="download">
+    <img class="icon" src="../../../assets/slimebreak-icon.png" alt="Slimebreak">
+    <h1 id="title">Baixe o Slimebreak</h1>
+    <p id="lead">Ajude a Slimy a fugir do laboratório e libertar os amigos. Corrida de um toque só.</p>
+    <p class="opening" id="opening">Abrindo a loja…</p>
+    <div class="badges">
+      <a id="apple" href="https://apps.apple.com/search?term=Slimebreak" target="_blank" rel="noopener" aria-label="Baixar na App Store"><img src="../../../assets/badge-app-store.svg" alt="Download on the App Store"></a>
+      <a id="play" href="https://play.google.com/store/apps/details?id=br.com.vedigitalhub.slimebreak" target="_blank" rel="noopener" aria-label="Baixar no Google Play"><img src="../../../assets/badge-google-play.svg" alt="Get it on Google Play"></a>
+    </div>
+    <a class="site" id="site" href="../">Conheça o Slimebreak</a>
+  </main>
+  <script>
+  document.getElementById("apple").href = APPLE;
+  document.getElementById("play").href = PLAY;
+  var TEXT = {
+    pt: { title: "Baixe o Slimebreak", lead: "Ajude a Slimy a fugir do laboratório e libertar os amigos. Corrida de um toque só.", opening: "Abrindo a loja…", site: "Conheça o Slimebreak" },
+    en: { title: "Get Slimebreak", lead: "Help Slimy escape the lab and free her friends. A one-tap runner.", opening: "Opening the store…", site: "Learn more about Slimebreak" },
+    es: { title: "Descarga Slimebreak", lead: "Ayuda a Slimy a escapar del laboratorio y liberar a sus amigos. Una carrera de un solo toque.", opening: "Abriendo la tienda…", site: "Conoce Slimebreak" }
+  };
+  var lang = (navigator.language || "pt").slice(0, 2);
+  var t = TEXT[lang] || TEXT.en;
+  document.documentElement.lang = lang in TEXT ? (lang === "pt" ? "pt-BR" : lang) : "en";
+  document.title = t.title;
+  document.getElementById("title").textContent = t.title;
+  document.getElementById("lead").textContent = t.lead;
+  document.getElementById("opening").textContent = t.opening;
+  document.getElementById("site").textContent = t.site;
+  </script>
+</body>
+</html>
